@@ -24,7 +24,7 @@
   (section "Prepare"
     (ol
       "Check `gh auth status` and resolve `gh pr view <arg> --json number --jq .number` as a bare integer."
-      "Record URL, head/base branches and SHAs, and changed files. Fetch via `jj git fetch --remote <remote> --branch <branch>`, verify fetched head SHA, and compute merge base (stopping if fork remotes are missing)."
+      "Record URL, head/base branches and SHAs, and changed files. Fetch via `git fetch <remote> <branch>`, verify fetched head SHA, and compute merge base (stopping if fork remotes are missing)."
       "For stacked PRs (`gh pr list --state open --head <base branch>`), review head against that base alone and note the lower-PR assumption."
       (item "Inspect `gh pr checks` to focus QA outside CI coverage (" (principle "DRY") ").")
       "Query `gh api graphql` for `timelineItems` (`HEAD_REF_FORCE_PUSHED_EVENT`, `PULL_REQUEST_REVIEW`, `ISSUE_COMMENT`) and unresolved `reviewThreads` (`isResolved`)."
@@ -34,13 +34,13 @@
     (ol
       "Unchanged head: return the prior report path and \"head unchanged; nothing rerun\" unless full redo was requested."
       "Full redo when prior head is missing, merge base moved across PR-touching commits, `qa-findings` exits 1, or requested."
-      "Otherwise run `jj interdiff --ignore-working-copy --from <previous merge base>..<previous head> --to <merge base>..<head>`."
+      "Otherwise diff the previous and current review snapshots with `git diff <previous head> <head>`."
       "Empty interdiff: dispatch no tracks; relocate findings as `carried` (or re-scope unlocatable ones)."
       "Non-empty interdiff: review interdiff files plus callers of changed symbols; carry outside findings."
       "Probes: carry app probes on tests/docs/lint-only interdiffs (rerunning tests lens and proofs); otherwise rerun groups touching interdiff files, marking carried ones `carried from <previous head>, not rerun`.")
     "Open reports with `qa-findings diff <old> <new>` when a prior ledger exists; reuse same-session bring-up unless bring-up files changed.")
   (section "Isolate"
-    "Isolate state (" (principle "Least common mechanism") "): reuse an unowned, clean `qa-pr-<number>-` workspace from `jj workspace list --ignore-working-copy` matching PR head, or create one per execution-workflow's " (ref :skill "execution-workflow" "Workspace isolation") " (never `gh pr checkout`). Make it the project root before writing `.qa/`.")
+    "Isolate state (" (principle "Least common mechanism") "): reuse an unowned, clean `qa-pr-<number>-` workspace from `git worktree list` matching PR head, or create one per execution-workflow's " (ref :skill "execution-workflow" "Workspace isolation") " (never `gh pr checkout`). Make it the project root before writing `.qa/`.")
   (section "Choose the depth"
     (ul
       "`full`: bring-up is derivable and runtime-affecting files changed."

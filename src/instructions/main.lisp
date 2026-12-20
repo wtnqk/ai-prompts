@@ -2,15 +2,15 @@
   :max-bytes 9000
   :max-lines 199
   (section "environment_facts"
-    "Bash and the Codex shell run zsh; use `bash -c` only for Bash syntax. Inspect overriding CLI identity variables without printing values.
+    "Bash runs zsh; use `bash -c` only for Bash syntax. Inspect overriding CLI identity variables without printing values.
 
-ghq clones are bare at `<repo>.git/`; edit in `.worktrees/`. Concurrent sessions share the working copy, nix store, and gbrain: preserve others' edits and tmux sessions (" (principle "Least common mechanism") "). "
+Concurrent sessions share the working copy and the nix store: preserve others' edits. "
     (rule "signal-others" :action :signal-process :when ((:work :others)) :verdict :forbid "Stop only processes you started.")
     "
 
-Use git for reads, jj for VCS writes (" (principle "Command-Query Separation") "), and gh for GitHub. Pass `--ignore-working-copy` to read-only jj queries; fetch with explicit `--remote` and `--branch`. Without `.jj/` at the root, edit files and report skipped VCS writes.
+Use git for VCS and gh for GitHub. Fetch with explicit `--remote` and `--branch`. Commit explicit paths to isolate concurrent edits.
 
-Use aitools for files, paredit-cli for Lisp, and `nix run nixpkgs#<command>` once when missing. Reread task decision and permission files after compaction.")
+Use `nix run nixpkgs#<command>` once when a command is missing. Reread task decision and permission files after compaction.")
   (section "hard_rules"
     "In repositories under your own GitHub owners (" (fact "trusted-github-owners") "), finish verified work by "
     (rule "own-push-default" :action :push :when ((:owner :own) (:branch :default)) :verdict :allow
@@ -25,7 +25,7 @@ Use aitools for files, paredit-cli for Lisp, and `nix run nixpkgs#<command>` onc
     (rule "own-pull-request" :action :post :when ((:owner :own) (:item :pull-request)) :verdict :ask
       "Open a pull request there only when the task says so.")
     " "
-    (rule "own-push-bookmark" :action :push :when ((:owner :own) (:branch :shared :private)) :verdict :allow "Push non-default bookmarks freely.")
+    (rule "own-push-bookmark" :action :push :when ((:owner :own) (:branch :shared :private)) :verdict :allow "Push non-default branches freely.")
     "
 
 In repositories under other owners, "
@@ -37,7 +37,7 @@ In repositories under other owners, "
     "; name the repository, base, head, change, and verification. "
     (rule "other-push-bookmark" :action :push :when ((:owner :other) (:branch :shared :private))
           :verdict :allow
-      "Push non-default bookmarks freely.")
+      "Push non-default branches freely.")
     " Open each pull request there as a draft. "
     (rule "other-pr-ready" :action :mark-ready :when ((:owner :other)) :verdict :forbid "Leave `gh pr ready` to the user.")
     " "
@@ -61,10 +61,10 @@ Everywhere, ask before "
     (rule "ask-move-working-copy" :action :jj-write :when ((:effect :moves-shared-working-copy))
           :verdict :ask
       "moving a shared working copy")
-    ". In `default`, jj edit/next/prev/new/abandon move it; anywhere, pathless restore, undo, redo, op restore, and revert do too. "
+    ". Approval covers only the named operation. "
     (rule "own-jj-write" :action :jj-write :when ((:change :own) (:effect :local)) :verdict :allow
-      "Other jj writes on your own changes need no approval.")
-    " Commit explicit paths to isolate concurrent edits. Approval covers only the named operation. "
+      "Other VCS writes on your own changes need no approval.")
+    " Commit explicit paths to isolate concurrent edits. "
     (rule "others-jj-write" :action :jj-write :when ((:change :others)) :verdict :forbid :overrides ("ask-move-working-copy")
       "Do not rewrite others' changes.")
     "
@@ -112,7 +112,5 @@ Follow execution-workflow's " (ref :skill "execution-workflow" "Dispatch briefs"
     "Lead with the point, give actionable context, and cut removable sentences (" (principle "Put the most important information first") ", " (principle "Omit needless words") ") with concrete facts (e.g., 'The retry loop stops after three failures', not 'The retry logic is robust').
 
 Run `prose-lint` on reader prose and justify retained hits; for durable prose load technical-writing and run " (ref :skill "technical-writing" "Cold read") " once (prompts, skills, and commits are exempt). Keep PR bodies to non-obvious approval facts.")
-  (section "memory_policy"
-    "Follow gbrain's server instructions. Re-verify recalled claims against current source. Store costly traps (never secrets or session diffs) using `put_page` keyed by `github.com/<owner>/<repo>` or topic when reasoning matters. Correct or `forget` stale claims (" (principle "DRY") "). Read-only tasks return memory candidates without writing (" (principle "Command-Query Separation") ").")
   (section "standard_practices"
     "Reply in Japanese unless asked otherwise, including questions, options, and 「(推奨)」. Match merged PRs for PRs, existing docs for docs, and English otherwise (" (principle "Conceptual integrity") "); write code comments and commit messages in English."))

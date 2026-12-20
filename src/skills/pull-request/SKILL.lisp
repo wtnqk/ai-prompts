@@ -9,7 +9,7 @@
   (section "Draft PRs in other owners' repositories"
     "Follow " (ref :instructions "main" "hard_rules") " for approval and draft PR creation (" (principle "Principle of least privilege") ").")
   (section "Commits"
-    "Keep one self-contained change per PR (" (principle "Small CLs") ") and split independently reviewable concerns (" (principle "Separation of concerns") "). Rewrite only your own commits via jj and record rationale invisible in the diff.")
+    "Keep one self-contained change per PR (" (principle "Small CLs") ") and split independently reviewable concerns (" (principle "Separation of concerns") "). Rewrite only your own commits via git rebase and record rationale invisible in the diff.")
   (section "Title"
     "Match repository language and conventions, defaulting to " (principle "Conventional Commits") " (`<type>[scope]: <description>`) backed strictly by the diff.")
   (section "Body"

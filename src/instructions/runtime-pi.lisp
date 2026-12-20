@@ -9,5 +9,5 @@
         (row "AskUserQuestion" "Ask a concise blocking question in the reply and stop.")
         (row "Skill tool" "`read` SKILL.md from the system prompt list (`/skill:<name>` forces one).")
         (row "Bash / run_in_background" "`bash`; detach long jobs, record PID/log, and check before finishing.")
-        (row "Read / Edit / Write" "`read`, `edit`, `write`, or aitools via `bash`.")
-        (row "WebSearch / WebFetch, Playwright MCP, gbrain MCP" "Unavailable; report gaps and return memory candidates.")))))
+        (row "Read / Edit / Write" "`read`, `edit`, `write`.")
+        (row "WebSearch / WebFetch" "Unavailable; report gaps.")))))

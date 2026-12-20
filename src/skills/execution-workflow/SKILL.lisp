@@ -1,5 +1,5 @@
 (skill "execution-workflow"
-  :description "Use when coordinating independent work, running long or unattended work, using jj workspaces, commits, rewrites and pushes, handling CI failures, or judging completion."
+  :description "Use when coordinating independent work, running long or unattended work, using git worktrees, branches and pushes, handling CI failures, or judging completion."
   (section "Dispatch briefs"
     "Check existing work first and isolate independent units. Specify objective, owned paths, prohibited file/VCS/external writes, secret rules, deliverable, verification command, decision/permission files with precedence, stop conditions, and post-compaction rereading (" (principle "Principle of least privilege") "). Assign each concurrent writer a unique scratch path (" (principle "Least common mechanism") ") and base revision, revalidating against drifted destinations (" (principle "Optimistic concurrency control") "). Evaluate every report; enforce scope with runtime restrictions rather than prompts alone (" (principle "Defense in depth") ").
 
@@ -15,19 +15,15 @@ Use review's brief for independent reviews. Give fresh fix agents the original b
 
 On tool failure, try one documented fallback before reporting the blocker. After partial external calls, inspect applied state before retrying (" (principle "Idempotence") "). Establish base pass/fail, loaded source, and isolated reruns before calling unexpected failures regressions; timeouts show only non-termination. Tag consequential and dismissed claims `verified`, `inferred`, or `assumed` with evidence, estimating effort only when asked from measured rates.")
   (section "Workspace isolation"
-    "Isolate concurrent checkouts (" (principle "Least common mechanism") ") via " (ref :skill "execution-workflow" "Workspaces with jj") ", omitting Claude Code auto-worktree isolation when given an existing checkout. Inspect existing workspaces, base, and untracked files; establish the assigned workspace as project root and verify content as well as ancestry after squash merges.
+    "Isolate concurrent checkouts (" (principle "Least common mechanism") ") via " (ref :skill "execution-workflow" "Workspace isolation with git") ", omitting Claude Code auto-worktree isolation when given an existing checkout. Inspect existing workspaces, base, and untracked files; establish the assigned workspace as project root and verify content as well as ancestry after squash merges.
 
 Match each term to its exact property:" (glossary "work locations"))
-  (section "Workspaces with jj"
-    "Verify `.jj` at the project root so commands do not fall back to a bare repo. List files via `jj file list --ignore-working-copy -r @`, create workspaces with `jj workspace add --no-colocate --sparse-patterns full`, and check `jj log --ignore-working-copy -r 'divergent()'` for concurrent rewrites (" (principle "Optimistic concurrency control") ").")
-  (section "Unattended jj commands"
-    "Pass explicit paths and `-m` (or `-u` on `jj squash`) to `jj commit`, `jj split`, and `jj squash` so no editor blocks (" (principle "Poka-yoke") "). Query history with `jj log --ignore-working-copy --no-graph -r <revset> -T <template>` and `--git`. Verify `jj config get user.email` and `signing.key` before first write.")
-  (section "jj rewrites and recovery"
-    "Scope rebases explicitly (`-r` single commit, `-s` with descendants, `-b` branch) using `exactly(<revset>, 1)` for singletons. Preview `jj diff --git` before `jj absorb <paths>` and `jj op show -p` after. Inspect `jj op log --ignore-working-copy` and `jj evolog --ignore-working-copy -r <change>` before path-scoped `jj restore --from <old> --into <change> <paths>` (" (principle "Chesterton's fence") ").")
-  (section "jj conflicts"
-    "Rewrites exit 0 on conflicts: check `jj log --ignore-working-copy --no-graph -r 'conflicts()'` immediately (" (principle "Fail fast") "). Check which side is which (`:ours` selects side 1, `:theirs` side 2) before `jj resolve -r <rev> --tool :ours|:theirs <path>`, or resolve markers and let the next jj command snapshot.")
-  (section "Pushing with jj"
-    "Inspect `trunk()` before using it, advance bookmarks via `jj bookmark set`, run project checks locally (jj runs no Git hooks; " (principle "Complete mediation") "), preview with `jj git push --remote <remote> --bookmark <bookmark> --dry-run`, and never bypass conflict rejection.")
+  (section "Workspace isolation with git"
+    "Create a worktree with `git worktree add <path> -b <branch> <base>` and list them with `git worktree list`; remove a merged one with `git worktree remove <path>` after verifying its content landed. Rebase a branch explicitly with `git rebase <base>` and preview with `git diff --stat` before rewriting (" (principle "Chesterton's fence") ").")
+  (section "Unattended git commands"
+    "Pass explicit paths and `-m` to `git commit`, and use `git add -p` or `git commit -- <paths>` so no editor blocks (" (principle "Poka-yoke") "). Query history with `git log --oneline <range>` and `git diff --stat`. Verify `git config user.email` and the signing key before the first write.")
+  (section "Pushing with git"
+    "Inspect the remote and branch before pushing, run project checks locally (" (principle "Complete mediation") "), preview with `git push --dry-run <remote> <branch>`, and never bypass conflict rejection or force-push a shared branch without approval.")
   (section "Concurrent sessions in one checkout"
     "Skip whole-tree formatting during concurrent edits, audit lockfile changes, commit only owned paths (" (principle "Least common mechanism") "), leave interleaved files untouched and reported, and confirm prior writers stopped before reassigning paths.")
   (section "Unattended loops"

@@ -5,14 +5,14 @@
       (item "Read any specification from " (ref :skill "specification" "Specification file") " as settled, following its tasks and leaving blocked items undone.")
       (item "Read no other file in the specification's directory (never list or search it): `*.scenarios.md` and `CANARY-` files belong strictly to verification and the user (" (principle "Holdout scenarios") "); stop and report without quoting if opened.")
       "When an Open Design artifact is cited, inspect its saved `design/` bundle (HTML, CSS, tokens, assets) and screenshot first, falling back to open-design (`get_artifact` or `open-design export`); if unreachable, stop and report the blocker instead of building the UI from prose."
-      "Run `jj status` when existing working-copy edits must be separated."
+      "Run `git status` when existing working-copy edits must be separated."
       (item "For pull-request delivery, size and split planned diffs per pull-request's " (ref :skill "pull-request" "Size") ".")))
   (section "Implement"
     (ol
       (item "Define types, invariants, total guards (" (principle "Weakest precondition") "), and concrete-to-spec " (principle "Refinement mapping") " before logic per code-design's " (ref :skill "code-design" "Types and paths before logic") ".")
       (item "Search declarations, comments, and doubles before removing symbols, and trace registration before adding family members (" (ref :skill "investigation" "Tracing registration before concluding absence") ").")
       (item "Verify behavior in the form the testing skill's " (ref :skill "testing" "Choosing the method") " selects, including required model checks or proofs. Reproduce cheap defects red-first (" (ref :skill "testing" "Failing test first") ") and pin refactors beforehand (" (ref :skill "testing" "Pinning behavior before a refactor") ", " (principle "Characterization test") ") unless the user forbids tests. Update public docs.")
-      (item "Separate transition-equivalent structural commits (" (principle "Bisimulation") ", " (principle "Preparatory refactoring") ") from behavior-changing commits via explicit-path jj commits, splitting PRs per pull-request's " (ref :skill "pull-request" "Commits") ".")
+      (item "Separate transition-equivalent structural commits (" (principle "Bisimulation") ", " (principle "Preparatory refactoring") ") from behavior-changing commits via explicit-path git commits, splitting PRs per pull-request's " (ref :skill "pull-request" "Commits") ".")
       (item "On UI changes, load ui-design, encode states as disjoint sum types (" (principle "Make illegal states unrepresentable") "), and link stateful reducers to any TLA+ model (" (principle "Refinement mapping") "). Match any Open Design contract (" (principle "Design by Contract") "; departing only for spec-listed substitutions or verified stack constraints) or follow ui-design's " (ref :skill "ui-design" "Visual hierarchy and accessibility") ". Run " (ref :skill "ui-design" "Rendered verification") ", compare screenshots beside the reference image (when present), check computed styles and keyboard focus, and fix undocumented diffs.")))
   (section "Verify"
     (ol

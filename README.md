@@ -1,12 +1,12 @@
 # ai-prompts
 
-[prompt-generator](https://github.com/nerima-lisp/prompt-generator) sources for the instructions, skills, commands, agents, and output style of Claude Code, Codex, pi, dsh, and Antigravity. See the [source format](https://nerima-lisp.github.io/prompt-generator/guide/source-format/). CI publishes generated Markdown to the `generated` branch, which [nixos-configuration](https://github.com/takeokunn/nixos-configuration) reads as the `ai-prompts` flake input.
+[prompt-generator](https://github.com/nerima-lisp/prompt-generator) sources for the instructions, skills, commands, agents, and output style of Claude Code, Codex, pi, dsh, and Antigravity. See the [source format](https://nerima-lisp.github.io/prompt-generator/guide/source-format/). CI publishes generated Markdown to the `generated` branch, which [nixos-configuration](https://github.com/wtnqk/nixos-configuration) reads as the `ai-prompts` flake input.
 
 The five commands are generated as skills for Codex, pi, dsh, and Antigravity. Commands that Claude Code prevents the model from invoking automatically use `agents/openai.yaml` for Codex and `disable-model-invocation` for pi, dsh, and Antigravity to enforce the same policy. Each `AGENTS.md` combines `src/instructions/main.lisp`, target instruction sources in path order, and the output style. `src/instructions/runtime-all.lisp` holds instructions shared by Codex, pi, dsh, and Antigravity.
 
 ## Changing a prompt
 
-Edit `src/`, run `nix flake check path:.`, and push to `main`. Without `path:`, Nix sees only files Git tracks
+Edit `src/`, run `nix flake check path:.`, and push to `develop`. Without `path:`, Nix sees only files Git tracks
 and skips a new source until Git tracks it. `nix build path:.` writes the generated tree to `result/`.
 
 For a claimed behavior change, run `nix run path:.#eval-prompts -- --against <previous-revision>` and record
