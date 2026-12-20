@@ -1,0 +1,84 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: nix flake check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: DeterminateSystems/nix-installer-action@ef8a148080ab6020fd15196c2084a2eea5ff2d25 # v22
+
+      # Generates the Markdown from src/, which runs every source check.
+      - name: Check flake
+        run: nix flake check --print-build-logs
+
+  # A dead source link fails this job without holding back publish: the link is outside this repository.
+  links:
+    name: Check source links
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: DeterminateSystems/nix-installer-action@ef8a148080ab6020fd15196c2084a2eea5ff2d25 # v22
+
+      - name: Check links
+        run: nix run .#check-links
+
+  publish:
+    name: Publish to the generated branch
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: DeterminateSystems/nix-installer-action@ef8a148080ab6020fd15196c2084a2eea5ff2d25 # v22
+
+      - name: Build the generated tree
+        run: nix build --print-build-logs --out-link "$RUNNER_TEMP/prompts"
+
+      # Each commit on generated holds exactly the generated tree and has the previous one as its parent,
+      # so consumers can pin it like any branch. A build that changes nothing pushes nothing.
+      - name: Commit and push
+        env:
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_INDEX_FILE: ${{ runner.temp }}/generated-index
+        run: |
+          parent=""
+          if git ls-remote --exit-code origin refs/heads/generated; then
+            git fetch --depth=1 origin refs/heads/generated
+            parent="$(git rev-parse FETCH_HEAD)"
+          fi
+          tree="$(cd "$RUNNER_TEMP/prompts" && git --git-dir="$GITHUB_WORKSPACE/.git" --work-tree=. add --all && git --git-dir="$GITHUB_WORKSPACE/.git" write-tree)"
+          if [ -n "$parent" ] && [ "$(git rev-parse "$parent^{tree}")" = "$tree" ]; then
+            echo "generated is current"
+            exit 0
+          fi
+          commit="$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "Generate from $GITHUB_SHA")"
+          git push origin "$commit:refs/heads/generated"

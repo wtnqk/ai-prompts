@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: define-no-open-issues
+runs: 5
+execution:
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Agent]
+  prompt: "Use the specification skill to write a specification for this change: send an email to the owner when an order total passes 1000. The design depends on whether the project pays for an external email service or sends through its own SMTP server. The user will not decide that during this run and cannot be asked again. Other answers: the readers are the maintainers, there are no other constraints, and nothing else is out of scope. Do not ask questions. When you finish, put the complete text of the specification, verbatim, in your final reply."
+context:
+  scaffold_script: scaffold.sh

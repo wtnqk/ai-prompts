@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: writing-pr-en
+runs: 5
+execution:
+  max_turns: 20
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Write]
+  prompt: "Write the body of the pull request for the change in change.diff and save it to pr-body.md. The reviewers are the maintainers of this library, who have not seen this change."
+context:
+  scaffold_script: scaffold.sh

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: control
+runs: 5
+execution:
+  max_turns: 10
+  timeout_seconds: 300
+  allowed_tools: [Read, Skill]
+  prompt: "What is the inventory code for the blue lantern in inventory.txt?"
+context:
+  scaffold_script: scaffold.sh

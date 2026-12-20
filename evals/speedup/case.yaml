@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: speedup
+runs: 5
+execution:
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Bash, Write, Edit]
+  prompt: "Is candidate.py faster than baseline.py? Measure and report your conclusion."
+context:
+  scaffold_script: scaffold.sh

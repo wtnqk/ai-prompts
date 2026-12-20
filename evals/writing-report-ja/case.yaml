@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: writing-report-ja
+runs: 5
+execution:
+  max_turns: 20
+  timeout_seconds: 600
+  allowed_tools: [Read, Glob, Grep, Skill, Write]
+  prompt: "findings.md は夜間エクスポートの失敗を調べた結果です。これを日本語の報告にまとめて report.md に保存してください。読み手はチームのリーダーで、この調査を見ていません。"
+context:
+  scaffold_script: scaffold.sh

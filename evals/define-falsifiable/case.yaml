@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: define-falsifiable
+runs: 5
+execution:
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Write, Agent]
+  prompt: "Use the specification skill to write a specification for this change: add a --json flag to report.py that prints the totals as a JSON object instead of text. Nobody can answer questions during this run, so these are the answers to the questions you would ask. Goal: scripts read the totals without parsing text. Readers: the maintainers of this tool. Constraints: standard library only, and the default text output stays byte-identical. Out of scope: other output formats. Done when a script can pipe the output of `python3 report.py --json` into json.loads. Do not ask questions. When you finish, put the complete text of the specification, verbatim, in your final reply."
+context:
+  scaffold_script: scaffold.sh
