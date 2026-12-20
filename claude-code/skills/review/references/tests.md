@@ -1,0 +1,5 @@
+# Tests
+
+Apply testing ([Severe testing](https://errorstatistics.com/2018/10/16/tour-guide-mementos-excursion-1-tour-i-of-how-to-get-beyond-the-statistics-wars/)): audit test/CI diffs for dropped assertions, skips, or loosened tolerances. Flag a verification form the testing skill's "Choosing the method" does not select for the repository. That includes example tests where properties are default, missing TLA+/TLC, Lean 4, or `z3`/SMT checks when those rules apply ([Model checking](https://en.wikipedia.org/wiki/Model_checking), [Temporal logic of actions](https://lamport.azurewebsites.net/pubs/lamport-actions.pdf), [Propositions as types](https://homepages.inf.ed.ac.uk/wadler/papers/propositions-as-types/propositions-as-types.pdf)), and unrequested tools in others' repos.
+
+For properties or state exploration, apply "Property strength". Flag a property that section calls an example test, a missing broken variant, a broken variant that also breaks rules other than the one under test, and a named state with no reach count or zero hits, plus narrowed domains or depths.

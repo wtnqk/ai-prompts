@@ -1,0 +1,3 @@
+# Security
+
+Apply trust-boundaries across entrypoints, auth, budgets, and sinks (queries, processes, deserialization, logs), verifying policy totality and authorization on every path to protected resources ([Complete mediation](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html), [Satisfiability modulo theories](https://en.wikipedia.org/wiki/Satisfiability_modulo_theories), [Defense in depth](https://en.wikipedia.org/wiki/Defense_in_depth_(computing))) and redacting secrets. Classify advisories via [OpenVEX](https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md) against installed versions and reachable paths; unrun scans prove nothing.

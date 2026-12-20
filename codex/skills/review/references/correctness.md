@@ -1,0 +1,3 @@
+# Correctness
+
+Trace changed files, callers, error paths, unread scope, and non-identifier couplings (wire formats, DB columns, cross-language readers, flags). Any observable behavior shift can break consumers ([Hyrum's Law](https://www.hyrumslaw.com/)). Audit concrete steps against abstract state contracts ([Refinement mapping](https://lamport.azurewebsites.net/pubs/refinement.pdf)), branch-guard completeness ([Weakest precondition](https://www.cs.utexas.edu/~EWD/transcriptions/EWD04xx/EWD472.html)), and overrides accepting fewer inputs or guaranteeing weaker results ([Liskov substitution principle](https://en.wikipedia.org/wiki/Liskov_substitution_principle)).

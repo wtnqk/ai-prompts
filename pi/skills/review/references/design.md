@@ -1,0 +1,3 @@
+# Design
+
+Apply code-design: flag volatile decisions scattered across modules ([Information hiding](https://en.wikipedia.org/wiki/Information_hiding)), dependency cycles or policy-violating layers, departures from codebase architecture ([Conceptual integrity](https://en.wikipedia.org/wiki/The_Mythical_Man-Month)), and dead guards, rethrow catches, single-use abstractions ([YAGNI](https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it)), signature-repeating docstrings ([DRY](https://www.artima.com/articles/orthogonality-and-the-dry-principle)), placeholders, or unused shims (preserving fail-closed boundary checks). Metrics start investigations, not findings.
